@@ -1,0 +1,91 @@
+class VoidContainer {}
+class Counter {
+    static int count = 0;
+    void increment() { count++; }
+}
+class Student {
+    String name = "Олексій";
+}
+class User {
+    int defaultInt; // Буде 0
+    boolean defaultBool; // Буде false
+    double defaultDouble; // Буде 0.0
+    void printBusinessCard(String name, String role){
+        System.out.println("Card: \n\tName:" + name + " \n\tRole: " + role);
+    }
+}
+class OOPDrills {
+    String unitializedString;
+    public static void main(String[] args) {
+        VoidContainer vc = new VoidContainer();
+        System.out.println("1. VoidContainer створено: " + vc);
+        System.out.println("2. Ключові слова не можна використовувати як назви класів.");
+        OOPDrills drill = new OOPDrills();
+        System.out.println("3. Unitialized String: " + drill.unitializedString);
+        int X = 10;
+        {
+            int X = 20;
+            System.out.println("4. Local wins (Shadowing). Value: " + X);
+        }
+        Counter c1 = new Counter();
+        Counter c2 = new Counter();
+        Counter c3 = new Counter();
+        c1.increment(); c2.increment(); c3.increment();
+        System.out.println("5. Static count: " + Counter.count);
+        final double PI = 3.14;
+        System.out.println("6. Final PI: " + PI);
+        Student s;
+        // System.out.println(s.name); // Тут була б помилка компіляції
+        System.out.println("7. Помилка 'not initialized' виникає без 'new'.");
+        User user = new User();
+        System.out.println("8. Defaults: int=" + user.defaultInt + ", bool=" + user.defaultBool);
+        System.out.println("9. Square of 5: " + square(5));
+        user.printBusinessCard("Ivan", "Software Engineer");
+    }
+    public static int square(int n) {
+        return n * n;
+    }
+}
+class Product {
+    String name;
+    double price;
+    final int id;
+    static int totalProductsCreated = 0;
+
+    public Product(String name, double price) {
+        this.name = name;
+        this.price = price;
+        totalProductsCreated++;
+        this.id = totalProductsCreated;
+    }
+    public void displayInfo() {
+        System.out.println("ID: " + id + " | Item: " + name + " | Price: $" + price);
+    }
+}
+class Warehouse {
+    public static void main(String[] args) {
+        Product p1 = new Product("Laptop", 1200.00);
+        Product p2 = new Product("Mouse", 25.50);
+        Product p3 = new Product("Keyboard", 45.00);
+        p1.displayInfo();
+        p2.displayInfo();
+        p3.displayInfo();
+        System.out.println("Total products: " + Product.totalProductsCreated);
+        double price = 999.99;
+        p1.price = 1150.00;
+        System.out.println("Local price: " + price);
+        p1.displayInfo();
+    }
+}
+class ScopeDetective {
+    String classlevel = "Я видна всюди!";
+    public void investigate(int parameter) {
+        for (int i = 1; i <= 1; i++) {
+            System.out.println("Index i: " + i);
+        }
+    }
+    public static void main(String[] args) {
+        ScopeDetective detective = new ScopeDetective();
+        detective.investigate(500);
+    }
+}
